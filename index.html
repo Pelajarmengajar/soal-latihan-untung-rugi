@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><title>Latihan Soal Untung Rugi</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f8fafc;--card:#fff;--tx:#0f172a;--mut:#64748b;--bd:#e2e8f0;--pri:#2563eb;--ok:#15803d;--okb:#dcfce7;--bad:#b91c1c;--badb:#fee2e2;--acc:#facc15}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0b1220;--card:#162033;--tx:#f1f5f9;--mut:#94a3b8;--bd:#2a3a55;--pri:#60a5fa;--ok:#4ade80;--okb:#14391f;--bad:#f87171;--badb:#451a1a}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0b1220;--card:#162033;--tx:#f1f5f9;--mut:#94a3b8;--bd:#2a3a55;--pri:#60a5fa;--ok:#4ade80;--okb:#14391f;--bad:#f87171;--badb:#451a1a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:640px;margin:0 auto;padding:16px}
+.top{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:10px 0;z-index:5}
+h1{margin:0 0 4px;font-size:1.5rem}p.sub{margin:0 0 10px;color:var(--mut)}
+.bar{height:10px;background:var(--bd);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .4s}
+.sc{display:flex;justify-content:space-between;font-size:.9rem;color:var(--mut);margin-top:6px}
+h2{font-size:1.05rem;color:var(--pri);margin:22px 0 8px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:12px;animation:in .35s ease both}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.card.ok{border-color:var(--ok);background:var(--okb)}.card.no{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.q b{color:var(--pri)}.row{display:flex;gap:8px;margin-top:10px}
+input{flex:1;min-width:0;font:inherit;padding:10px 12px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx)}
+button{font:inherit;font-weight:600;border:0;border-radius:10px;padding:10px 14px;background:var(--pri);color:#fff;cursor:pointer}
+button.g{background:transparent;color:var(--pri);border:1px solid var(--bd)}
+.fb{margin-top:8px;font-size:.92rem;min-height:1.2em}.fb.ok{color:var(--ok);font-weight:700}.fb.no{color:var(--bad)}
+.st{margin-top:8px;padding:10px;border-radius:10px;background:var(--bg);border:1px dashed var(--bd);font-size:.92rem}
+.end{display:none;text-align:center;padding:18px;border-radius:14px;background:var(--okb);color:var(--ok);font-weight:700;margin-top:16px}
+.tool{display:flex;justify-content:flex-end;margin-top:14px}
+</style></head><body><main>
+<div class="top"><h1>Latihan Soal: Untung Rugi</h1><p class="sub">Pakai trik coret dua nol. Ketik jawabanmu (angka saja), lalu tekan Cek.</p>
+<div class="bar"><i id="bar"></i></div><div class="sc"><span id="sc">Benar: 0 dari 18</span><span>Cari 1% dulu!</span></div></div>
+<div id="list"></div><div class="end" id="end">Hebat! Semua soal sudah benar. Tulis jawaban soal terakhir di komentar videomu dan request materi berikutnya!</div>
+<div class="tool"><button class="g" id="reset">Ulangi dari awal</button></div></main>
+<script>
+const Q=[{"lv": 1, "q": "Pak Budi membeli barang seharga Rp150.000 lalu menjualnya dengan untung 20%. Berapa harga jualnya?", "a": 180000, "t": "rp", "s": "1% = Rp1.500. Untung 20% berarti 120%. Rp1.500 × 120 = Rp180.000"}, {"lv": 1, "q": "Pak Budi membeli barang seharga Rp80.000 lalu menjualnya dengan rugi 25%. Berapa harga jualnya?", "a": 60000, "t": "rp", "s": "1% = Rp800. Rugi 25% berarti 75%. Rp800 × 75 = Rp60.000"}, {"lv": 1, "q": "Pak Budi membeli barang seharga Rp400.000 lalu menjualnya dengan untung 15%. Berapa harga jualnya?", "a": 460000, "t": "rp", "s": "1% = Rp4.000. Untung 15% berarti 115%. Rp4.000 × 115 = Rp460.000"}, {"lv": 1, "q": "Pak Budi membeli barang seharga Rp250.000 lalu menjualnya dengan rugi 12%. Berapa harga jualnya?", "a": 220000, "t": "rp", "s": "1% = Rp2.500. Rugi 12% berarti 88%. Rp2.500 × 88 = Rp220.000"}, {"lv": 1, "q": "Pak Budi membeli barang seharga Rp600.000 lalu menjualnya dengan untung 5%. Berapa harga jualnya?", "a": 630000, "t": "rp", "s": "1% = Rp6.000. Untung 5% berarti 105%. Rp6.000 × 105 = Rp630.000"}, {"lv": 2, "q": "Sebuah barang dijual Rp120.000 dengan untung 20%. Berapa harga belinya?", "a": 100000, "t": "rp", "s": "Harga jual = 120%. 1% = Rp1.000. 100% = Rp1.000 × 100 = Rp100.000"}, {"lv": 2, "q": "Sebuah barang dijual Rp180.000 dengan rugi 10%. Berapa harga belinya?", "a": 200000, "t": "rp", "s": "Harga jual = 90%. 1% = Rp2.000. 100% = Rp2.000 × 100 = Rp200.000"}, {"lv": 2, "q": "Sebuah barang dijual Rp345.000 dengan untung 15%. Berapa harga belinya?", "a": 300000, "t": "rp", "s": "Harga jual = 115%. 1% = Rp3.000. 100% = Rp3.000 × 100 = Rp300.000"}, {"lv": 2, "q": "Sebuah barang dijual Rp75.000 dengan rugi 25%. Berapa harga belinya?", "a": 100000, "t": "rp", "s": "Harga jual = 75%. 1% = Rp1.000. 100% = Rp1.000 × 100 = Rp100.000"}, {"lv": 2, "q": "Sebuah barang dijual Rp210.000 dengan untung 5%. Berapa harga belinya?", "a": 200000, "t": "rp", "s": "Harga jual = 105%. 1% = Rp2.000. 100% = Rp2.000 × 100 = Rp200.000"}, {"lv": 3, "q": "Seorang pedagang membeli barang Rp50.000 dan menjualnya Rp60.000. Berapa persen untungnya?", "a": 20, "t": "pct", "s": "Untung = Rp10.000. 1% = Rp500. Rp10.000 ÷ Rp500 = 20%"}, {"lv": 3, "q": "Seorang pedagang membeli barang Rp200.000 dan menjualnya Rp150.000. Berapa persen ruginya?", "a": 25, "t": "pct", "s": "Rugi = Rp50.000. 1% = Rp2.000. Rp50.000 ÷ Rp2.000 = 25%"}, {"lv": 3, "q": "Seorang pedagang membeli barang Rp400.000 dan menjualnya Rp500.000. Berapa persen untungnya?", "a": 25, "t": "pct", "s": "Untung = Rp100.000. 1% = Rp4.000. Rp100.000 ÷ Rp4.000 = 25%"}, {"lv": 3, "q": "Seorang pedagang membeli barang Rp250.000 dan menjualnya Rp225.000. Berapa persen ruginya?", "a": 10, "t": "pct", "s": "Rugi = Rp25.000. 1% = Rp2.500. Rp25.000 ÷ Rp2.500 = 10%"}, {"lv": 3, "q": "Seorang pedagang membeli barang Rp80.000 dan menjualnya Rp92.000. Berapa persen untungnya?", "a": 15, "t": "pct", "s": "Untung = Rp12.000. 1% = Rp800. Rp12.000 ÷ Rp800 = 15%"}, {"lv": 4, "q": "Toko membeli sepeda Rp1.200.000 lalu menjualnya rugi 15%. Berapa harga jualnya?", "a": 1020000, "t": "rp", "s": "1% = Rp12.000. Rugi 15% berarti 85%. Rp12.000 × 85 = Rp1.020.000 (kerugiannya Rp180.000)"}, {"lv": 4, "q": "Dina menjual tas seharga Rp270.000 dan untung 20%. Berapa rupiah keuntungannya?", "a": 45000, "t": "rp", "s": "Jual = 120%. 1% = Rp2.250. Harga beli = Rp225.000. Untung = Rp270.000 − Rp225.000 = Rp45.000"}, {"lv": 4, "q": "Tantangan dari video: beli Rp50.000, dijual rugi 20%. Berapa harga jualnya?", "a": 40000, "t": "rp", "s": "1% = Rp500. Rugi 20% berarti 80%. Rp500 × 80 = Rp40.000"}];
+const LV={1:"Level 1: Mencari harga jual",2:"Level 2: Mencari harga beli",3:"Level 3: Mencari persen untung/rugi",4:"Level 4: Soal cerita dan tantangan"};
+const fmt=n=>n.toLocaleString("id-ID");let done=new Set();
+function ting(){try{const c=new (window.AudioContext||window.webkitAudioContext)(),t=c.currentTime;[1568,2093].forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain();o.frequency.value=f;g.gain.setValueAtTime(.15,t);g.gain.exponentialRampToValueAtTime(.001,t+.6);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.6)})}catch(e){}}
+function upd(){document.getElementById("sc").textContent="Benar: "+done.size+" dari "+Q.length;document.getElementById("bar").style.width=(done.size/Q.length*100)+"%";document.getElementById("end").style.display=done.size===Q.length?"block":"none"}
+function build(){const L=document.getElementById("list");L.innerHTML="";done=new Set();let cur=0;
+Q.forEach((q,i)=>{if(q.lv!==cur){cur=q.lv;const h=document.createElement("h2");h.textContent=LV[cur];L.appendChild(h)}
+const d=document.createElement("div");d.className="card";d.style.animationDelay=(i%5)*60+"ms";
+d.innerHTML='<div class="q"><b>'+(i+1)+'.</b> '+q.q+'</div><div class="row"><input inputmode="numeric" placeholder="'+(q.t==="pct"?"Jawaban (persen)":"Jawaban (rupiah)")+'" aria-label="Jawaban soal '+(i+1)+'"><button>Cek</button><button class="g">Langkah</button></div><div class="fb"></div><div class="st" hidden>'+q.s+'</div>';
+const inp=d.querySelector("input"),[b1,b2]=d.querySelectorAll("button"),fb=d.querySelector(".fb"),st=d.querySelector(".st");
+const chk=()=>{const v=inp.value.replace(/[^0-9]/g,"");if(!v){fb.className="fb no";fb.textContent="Isi dulu jawabannya.";return}
+if(Number(v)===q.a){d.classList.add("ok");fb.className="fb ok";fb.textContent="Benar! "+(q.t==="pct"?q.a+"%":"Rp"+fmt(q.a));if(!done.has(i)){done.add(i);ting()}upd()}
+else{d.classList.remove("no");void d.offsetWidth;d.classList.add("no");fb.className="fb no";fb.textContent="Belum tepat. Coba cari 1% dulu, atau lihat langkahnya."}};
+b1.onclick=chk;inp.onkeydown=e=>{if(e.key==="Enter")chk()};b2.onclick=()=>{st.hidden=!st.hidden};L.appendChild(d)});upd()}
+document.getElementById("reset").onclick=build;build();
+</script></body></html>
